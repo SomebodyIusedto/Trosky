@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postup tvorby - Trosky</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specifické pozadí pro Hero sekci této stránky */
+        .hero-work {
+            background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.7)), url('https://d655cbe8f0.clvaw-cdnwnd.com/ecae0f6ac8a3fe5779bfc7af0cd664d0/200025028-c916fc9170/37-00.webp?ph=d655cbe8f0');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">TROSKY </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Úvod</a></li>
+             <li><a href="postup.html" style="font-weight: bold; text-decoration: underline;">Postup</a></li>
+            <li><a href="historie.html">Historie</a></li>
+            <li><a href="minulost.html">Současnost</a></li>
+            <li><a href="model.html">Model</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero hero-work">
+        <h1>Postup práce</h1>
+        <p>Rekonstrukce hradu krok za krokem s využitím moderních technologií.</p>
+    </section>
+
+    <section class="content-section">
+        <h2>Metodika tvorby</h2>
+        
+        <div id="lokalita"> 
+            
+            <div class="info-box">
+                <img src="dem.png" 
+                    alt="Vizualizace DMR 5G dat" 
+                    style="width: 100%; border-radius: 8px; box-shadow: var(--shadow); border: 4px solid #fff;">
+                <h3>Terénní data (DMR 5G)</h3>
+                <p>
+                    Prvním a nejdůležitějším krokem byl import přesných výškových dat. Použil jsem 
+                    <strong>Digitální model reliéfu 5. generace (DMR 5G)</strong> od ČÚZK.
+                </p>
+                <p>
+                    Tato data z leteckého laserového skenování (LiDAR) zajistila, že sopečné sopouchy 
+                    Panna a Baba mají naprosto reálný tvar a měřítko, což je pro věrnou rekonstrukci klíčové.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <img src="https://d655cbe8f0.clvaw-cdnwnd.com/ecae0f6ac8a3fe5779bfc7af0cd664d0/200025028-c916fc9170/37-00.webp?ph=d655cbe8f0" 
+                alt="Historická reference"
+                style="width: 100%; border-radius: 8px; box-shadow: var(--shadow); border: 4px solid #fff;">
+                <h3>Historická reference</h3>
+                <p>
+                    Pro modelaci již neexistujících částí hradu (paláce mezi věžemi, hradby) sloužily 
+                    dobové nákresy a historické rekonstrukce.
+                </p>
+                <p>
+                    V Blenderu jsem využil metodu <strong>Camera Matching</strong>. Nastavil jsem virtuální kameru 
+                    přesně do úhlu starého obrázku a podle něj "obstavěl" terén zdivem tak, aby odpovídalo historii.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <img src="blender.png" 
+                alt="Práce v Blenderu"
+                style="width: 100%; border-radius: 8px; box-shadow: var(--shadow); border: 4px solid #fff;">
+                <h3>Modelování a textury</h3>
+                <p>
+                    Samotná tvorba probíhala v open-source programu <strong>Blender</strong>.
+                </p>
+                <ul>
+                    <li><strong>Boolean operace:</strong> Vykrojení skalního masivu pro osazení zdiva.</li>
+                    <li><strong>Procedurální textury:</strong> Místo fotek jsem vytvořil materiály matematicky (nody), což umožnilo detailní pískovec bez opakujících se vzorů.</li>
+                    <li><strong>Skulpting:</strong> Ruční domodelování detailů eroze na skalách.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

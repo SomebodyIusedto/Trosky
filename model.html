@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtuální prohlídka - Trosky</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+    <style>
+        /* Specifické styly pro prohlížeč */
+.hero-360 {
+    /* 1. vrstva: Zelený přechod (aby byl text čitelný) */
+    /* 2. vrstva: Váš obrázek mapy */
+    background: linear-gradient(rgba(46, 125, 50, 0.85), rgba(46, 125, 50, 0.7)), url('KCD2.jpg');
+    
+    /* Nastavení pozadí */
+    background-size: cover;       /* Roztáhne mapu na celou plochu */
+    background-position: center;  /* Vycentruje mapu */
+    background-repeat: no-repeat;
+    
+    /* Efekt fixního pozadí (mapa stojí, text jede přes ni) - vypadá to skvěle */
+    background-attachment: fixed; 
+}
+
+        /* Kontejner pro samotný 360 viewer */
+        #panorama-container {
+            width: 100%;
+            height: 600px; /* Výška okna prohlížeče */
+            background-color: #eee;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--primary-green);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ovládací panel pod prohlížečem */
+        .controls-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Tlačítka pro přepínání scén */
+        .scene-btn {
+            background-color: var(--bg-white);
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scene-btn:hover {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        .scene-btn.active {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Ikona oka u tlačítka */
+        .icon-eye::before {
+            content: '👁'; 
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">TROSKY</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Úvod</a></li>
+            <li><a href="postup.html">Postup</a></li>
+            <li><a href="historie.html">Historie</a></li>
+            <li><a href="minulost.html">Současnost</a></li>
+            <li><a href="model.html">Model</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero hero-360">
+        <h1>Virtuální prohlídka</h1>
+        <p>Projděte si 3D model hradu Trosky ve 360°.</p>
+    </section>
+
+    <section class="content-section">
+        
+        <div id="panorama-container"></div>
+
+        <div class="controls-panel">
+            <button class="scene-btn active" onclick="loadPanorama('scene1', this)">
+                <span class="icon-eye"></span> Pohled z jihu
+            </button>
+            <button class="scene-btn" onclick="loadPanorama('scene2', this)">
+                <span class="icon-eye"></span> Pohled z východu
+            </button>
+            <button class="scene-btn" onclick="loadPanorama('scene3', this)">
+                <span class="icon-eye"></span> Pohled ze severu
+            </button>
+            <button class="scene-btn" onclick="loadPanorama('scene4', this)">
+                <span class="icon-eye"></span> Pohled ze západu
+            </button>
+            <button class="scene-btn" onclick="loadPanorama('scene5', this)">
+                <span class="icon-eye"></span> Letecký pohled
+            </button>
+        </div>
+
+        <div class="info-box" style="margin-top: 40px; max-width: 100%;">
+            <h3>Jak ovládat prohlídku?</h3>
+            <p>
+                Použijte <strong>myš</strong> (tažením se rozhlížíte, kolečkem přibližujete) nebo dotyk na telefonu. 
+                Mezi stanovišti přepínejte pomocí tlačítek výše.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    // Zde definujeme cesty k tvým 5 obrázkům
+    // Nahraď URL adresy tvými soubory (např. 'images/pano1.jpg')
+    const scenes = {
+        'scene1': {
+            image: "pano_jih.jpg", // PLACEHOLDER - VLOŽ SVŮJ OBRÁZEK
+            title: "Celkový pohled od jihu"
+        },
+        'scene2': {
+            image: "pano_vychod.jpg", // PLACEHOLDER - VLOŽ SVŮJ OBRÁZEK
+            title: "Celkový pohled od východu"
+        },
+        'scene3': {
+            image: "pano_sever.jpg", // PLACEHOLDER - VLOŽ SVŮJ OBRÁZEK
+            title: "Celkový pohled od severu"
+        },
+        'scene4': {
+            image: "pano_zapad.jpg", // PLACEHOLDER - VLOŽ SVŮJ OBRÁZEK
+            title: "Celkový pohled od západu"
+        },
+        'scene5': {
+            image: "pano_ptac.jpg", // PLACEHOLDER - VLOŽ SVŮJ OBRÁZEK
+            title: "Letecký pohled "
+        }
+    };
+
+    let viewer; // Proměnná pro prohlížeč
+
+    // Funkce pro inicializaci prohlížeče
+    function initViewer(sceneId) {
+        viewer = pannellum.viewer('panorama-container', {
+            "type": "equirectangular",
+            "panorama": scenes[sceneId].image,
+            "autoLoad": true,
+            "title": scenes[sceneId].title,
+            "compass": false
+        });
+    }
+
+    // Funkce pro změnu scény po kliknutí na tlačítko
+    function loadPanorama(sceneId, btnElement) {
+        // Změna aktivního tlačítka (barva)
+        document.querySelectorAll('.scene-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        // Pokud prohlížeč už existuje, zničíme ho a vytvoříme nový (nejspolehlivější metoda pro výměnu obrázků)
+        if (viewer) {
+            viewer.destroy();
+        }
+        initViewer(sceneId);
+    }
+
+    // Spustit první scénu při načtení stránky
+    document.addEventListener("DOMContentLoaded", () => {
+        initViewer('scene1');
+    });
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
